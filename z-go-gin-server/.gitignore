@@ -1,0 +1,72 @@
+# =========================
+# Go build artifacts
+# =========================
+/bin/
+/dist/
+/build/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+
+# =========================
+# Go workspace / cache
+# =========================
+/vendor/
+go.work
+go.work.sum
+
+# =========================
+# Environment / secrets
+# =========================
+.env
+.env.*
+!.env.example
+
+# =========================
+# Logs
+# =========================
+*.log
+logs/
+tmp/
+tmp/**
+
+# =========================
+# Database
+# =========================
+*.db
+*.sqlite
+*.sqlite3
+*.sql
+
+# =========================
+# IDE / Editors
+# =========================
+.vscode/
+.idea/
+*.swp
+*.swo
+*.tmp
+*.bak
+
+# =========================
+# OS files
+# =========================
+.DS_Store
+Thumbs.db
+
+# =========================
+# Migrations artifacts
+# (keep migrations, ignore generated state)
+# =========================
+migrations/.tmp/
+migrations/.cache/
+
+# =========================
+# Test coverage
+# =========================
+coverage.out
+coverage/
