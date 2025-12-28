@@ -13,4 +13,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
     })->name('dashboard');
 });
 
+Route::view('/privacy', 'privacy')->name('privacy');
+
 require __DIR__.'/settings.php';

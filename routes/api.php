@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\DeviceAuthController;
 use App\Http\Controllers\Api\DeviceHazardHistoryController;
+use App\Http\Controllers\Api\FeedbackController;
 use App\Http\Controllers\Api\UpsertHazardController;
 use App\Http\Controllers\Api\NearbyController;
 use App\Http\Controllers\Api\RoadHazardSummaryController;
@@ -15,7 +16,7 @@ Route::prefix('v1')->group(function () {
         // Route::post('/device/logout', [DeviceAuthController::class, 'logout']);
         // Route::post('/device-activity', [DeviceActivityController::class, 'store']);
     });
-
+    Route::post('/feedback', [FeedbackController::class, 'store']);
     Route::post('/hazards-route-summary', RoadHazardSummaryController::class);     // [is in RN]
 
     Route::prefix('hazards')->middleware('auth:sanctum')->group(function () {
