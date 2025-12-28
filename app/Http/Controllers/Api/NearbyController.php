@@ -87,10 +87,21 @@ class NearbyController extends Controller
             ];
         }
 
-        $totalCount = (clone $baseQuery)->count();
-
         if ($mode === 'auto') {
-            $mode = ($zoom >= 14 || $totalCount <= 400) ? 'points' : 'clusters';
+            // Optimization: If zoom is very low (e.g. city/country level), force clusters
+            // to avoid active counting of thousands of points.
+            if ($zoom <= 13) {
+                $mode = 'clusters';
+                $totalCount = 0; // Not needed for cluster logic effectively
+            } else {
+                $totalCount = (clone $baseQuery)->count();
+                $mode = ($zoom >= 15 || $totalCount <= 400) ? 'points' : 'clusters';
+            }
+        } else {
+            // If mode is explicit, we might still want totalCount for meta info,
+            // but we can make it optional or lazy if performance needed.
+            // For now, keep it for meta compatibility.
+            $totalCount = (clone $baseQuery)->count();
         }
 
         if ($mode === 'clusters') {
