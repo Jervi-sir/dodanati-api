@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\AppUpdateController;
 use App\Http\Controllers\Api\DeviceAuthController;
 use App\Http\Controllers\Api\DeviceHazardHistoryController;
 use App\Http\Controllers\Api\FeedbackController;
@@ -10,6 +11,7 @@ use App\Http\Controllers\Api\TaxonomyController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
+    Route::get('app/check-update', [AppUpdateController::class, 'checkUpdate']);
     // Device auth (no auth required)
     Route::post('/device/auth', [DeviceAuthController::class, 'authenticate']);  // [is in RN]
     Route::middleware('auth:sanctum')->group(function () {
