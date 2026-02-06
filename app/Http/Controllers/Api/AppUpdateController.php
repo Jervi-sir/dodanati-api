@@ -26,14 +26,14 @@ class AppUpdateController extends Controller
         // You can store these in a database or config file
         $config = [
             'ios' => [
-                'latest_version' => '1.0.0',
+                'latest_version' => '1.0.12',
                 'store_url' => 'https://apps.apple.com/app/id123456789', // REPLACE THIS
                 'min_version' => '1.0.0'
             ],
             'android' => [
-                'latest_version' => '1.0.0',
+                'latest_version' => '1.0.12',
                 'store_url' => 'https://play.google.com/store/apps/details?id=com.jervi.dodanati', // REPLACE THIS
-                'min_version' => '1.0.0'
+                'min_version' => '1.0.12'
             ]
         ];
 
@@ -52,10 +52,10 @@ class AppUpdateController extends Controller
         }
 
         $latestVersion = $platformConfig['latest_version'];
-        
+
         // Compare versions: returns -1 if client < latest
         $needsUpdate = version_compare($clientVersion, $latestVersion, '<');
-        
+
         // Check if forced update is needed (optional logic)
         // $forceUpdate = version_compare($clientVersion, $platformConfig['min_version'], '<');
 
